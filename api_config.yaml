@@ -1,0 +1,227 @@
+# API Configuration for Flutter Thimar Project
+# This file defines all the APIs that will be generated into a single consolidated file
+
+global:
+  enable_logging: true
+  timeout: 30000
+  default_headers:
+    Content-Type: "application/json"
+    Accept: "application/json"
+
+apis:
+  # Movies API (The Movie Database)
+  - name: movies
+    description: "API client for The Movie Database (TMDb)"
+    base_url: "https://api.themoviedb.org/3/"
+    headers:
+      Authorization: "Bearer YOUR_TMDB_API_KEY"
+    endpoints:
+      - name: discover_movies
+        description: "Discover movies with various filters"
+        method: GET
+        path: "discover/movie"
+        parameters:
+          - name: api_key
+            type: string
+            location: query
+            required: true
+            description: "Your TMDb API key"
+          - name: page
+            type: int
+            location: query
+            required: false
+            description: "Page number for pagination"
+          - name: sort_by
+            type: string
+            location: query
+            required: false
+            description: "Sort results by field"
+          - name: year
+            type: int
+            location: query
+            required: false
+            description: "Filter by release year"
+          - name: genre
+            type: string
+            location: query
+            required: false
+            description: "Filter by genre"
+
+      - name: get_movie_details
+        description: "Get detailed information about a specific movie"
+        method: GET
+        path: "movie/{movie_id}"
+        parameters:
+          - name: movie_id
+            type: int
+            location: path
+            required: true
+            description: "The movie ID"
+          - name: api_key
+            type: string
+            location: query
+            required: true
+            description: "Your TMDb API key"
+
+      - name: search_movies
+        description: "Search for movies by title"
+        method: GET
+        path: "search/movie"
+        parameters:
+          - name: api_key
+            type: string
+            location: query
+            required: true
+            description: "Your TMDb API key"
+          - name: query
+            type: string
+            location: query
+            required: true
+            description: "Search query"
+          - name: page
+            type: int
+            location: query
+            required: false
+            description: "Page number for pagination"
+
+  # Authentication API
+  - name: auth
+    description: "Authentication API for user login and registration"
+    base_url: "https://thimar.amr.aait-d.com/api/"
+    endpoints:
+      - name: login
+        description: "User login endpoint"
+        method: POST
+        path: "login"
+        parameters:
+          - name: email
+            type: string
+            location: body
+            required: true
+            description: "User email address"
+          - name: password
+            type: string
+            location: body
+            required: true
+            description: "User password"
+          - name: device_token
+            type: string
+            location: body
+            required: false
+            description: "Device token for push notifications"
+
+      - name: register
+        description: "User registration endpoint"
+        method: POST
+        path: "register"
+        parameters:
+          - name: name
+            type: string
+            location: body
+            required: true
+            description: "User full name"
+          - name: email
+            type: string
+            location: body
+            required: true
+            description: "User email address"
+          - name: password
+            type: string
+            location: body
+            required: true
+            description: "User password"
+          - name: password_confirmation
+            type: string
+            location: body
+            required: true
+            description: "Password confirmation"
+          - name: phone
+            type: string
+            location: body
+            required: true
+            description: "User phone number"
+
+      - name: logout
+        description: "User logout endpoint"
+        method: POST
+        path: "logout"
+        requires_auth: true
+
+  # Cities API
+  - name: cities
+    description: "API for managing cities and locations"
+    base_url: "https://thimar.amr.aait-d.com/api/"
+    endpoints:
+      - name: get_cities
+        description: "Get list of cities for a specific country"
+        method: GET
+        path: "cities/{country_id}"
+        parameters:
+          - name: country_id
+            type: int
+            location: path
+            required: true
+            description: "Country ID to get cities for"
+
+  # Categories API
+  - name: categories
+    description: "API for product categories"
+    base_url: "https://thimar.amr.aait-d.com/api/"
+    endpoints:
+      - name: get_categories
+        description: "Get all product categories"
+        method: GET
+        path: "categories"
+
+  # Sliders API
+  - name: sliders
+    description: "API for home page sliders"
+    base_url: "https://thimar.amr.aait-d.com/api/"
+    endpoints:
+      - name: get_sliders
+        description: "Get all home page sliders"
+        method: GET
+        path: "sliders"
+
+  # News API
+  - name: news
+    description: "News API for fetching latest news"
+    base_url: "https://newsapi.org/v2/"
+    headers:
+      X-API-Key: "YOUR_NEWS_API_KEY"
+    endpoints:
+      - name: get_top_headlines
+        description: "Get top headlines from news sources"
+        method: GET
+        path: "top-headlines"
+        parameters:
+          - name: apiKey
+            type: string
+            location: query
+            required: true
+            description: "Your News API key"
+          - name: country
+            type: string
+            location: query
+            required: false
+            description: "Country code (e.g., 'us', 'eg')"
+          - name: category
+            type: string
+            location: query
+            required: false
+            description: "News category"
+          - name: sources
+            type: string
+            location: query
+            required: false
+            description: "Comma-separated news sources"
+          - name: page
+            type: int
+            location: query
+            required: false
+            description: "Page number for pagination"
+          - name: pageSize
+            type: int
+            location: query
+            required: false
+            description: "Number of articles per page"
